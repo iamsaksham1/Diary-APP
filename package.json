@@ -1,0 +1,10 @@
+{
+  "name": "personal-diary-app",
+  "version": "1.0.0",
+  "description": "A simple personal diary/journal application with JSON file storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

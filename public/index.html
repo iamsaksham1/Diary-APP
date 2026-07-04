@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="auth-screen" class="screen">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-mark">&#10022;</span>
+      <h1>My Diary</h1>
+      <p class="tagline">A quiet page for your thoughts.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log in</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+    </div>
+
+    <form id="login-form" class="auth-form active">
+      <label>Username
+        <input type="text" id="login-username" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="primary-btn">Log in</button>
+      <p class="form-msg" id="login-msg"></p>
+    </form>
+
+    <form id="register-form" class="auth-form">
+      <label>Username
+        <input type="text" id="register-username" autocomplete="username" required minlength="3">
+      </label>
+      <label>Password
+        <input type="password" id="register-password" autocomplete="new-password" required minlength="4">
+      </label>
+      <button type="submit" class="primary-btn">Create account</button>
+      <p class="form-msg" id="register-msg"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ DIARY SCREEN ============ -->
+<div id="diary-screen" class="screen">
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <span class="brand-mark">&#10022;</span>
+      <span class="top-title">My Diary</span>
+    </div>
+    <div class="top-bar-right">
+      <span id="welcome-text"></span>
+      <button id="logout-btn" class="ghost-btn">Log out</button>
+    </div>
+  </header>
+
+  <main class="diary-main">
+    <section class="new-entry-section">
+      <h2>New entry</h2>
+      <form id="entry-form">
+        <input type="hidden" id="entry-id">
+        <input type="text" id="entry-title" placeholder="Give this day a title..." required maxlength="120">
+        <textarea id="entry-content" rows="5" placeholder="What's on your mind today?" required></textarea>
+        <div class="entry-form-actions">
+          <button type="submit" class="primary-btn" id="entry-submit-btn">Save entry</button>
+          <button type="button" class="ghost-btn" id="cancel-edit-btn" style="display:none;">Cancel edit</button>
+        </div>
+        <p class="form-msg" id="entry-msg"></p>
+      </form>
+    </section>
+
+    <section class="entries-section">
+      <h2>Your entries</h2>
+      <div id="entries-list" class="entries-list"></div>
+      <p id="empty-state" class="empty-state" style="display:none;">No entries yet — write your first one above.</p>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
